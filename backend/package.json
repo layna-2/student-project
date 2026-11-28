@@ -13,7 +13,3 @@
     "sequelize": "^6.37.8"
   }
 }
-{
-  "userId":1,
-  "eventId":2
-}
