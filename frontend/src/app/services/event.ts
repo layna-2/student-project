@@ -46,7 +46,6 @@ export class EventService {
     if (date) params.date = date;
     if (category) params.category = category;
 
-    return this.http.get<any[]>(`${this.apiUrl}/filter`, { params });
+    return this.http.get<any[]>(`${this.apiUrl}/search`, { params });
   }
 }
-

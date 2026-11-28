@@ -1,1 +1,69 @@
-<p>event-form works!</p>
+<div class="container">
+  <h1>Créer un événement</h1>
+
+  <div class="steps">
+    <span [class.active]="step === 1">1. Informations</span>
+    <span [class.active]="step === 2">2. Date et catégorie</span>
+    <span [class.active]="step === 3">3. Lieu et capacité</span>
+  </div>
+
+  <form>
+    <div *ngIf="step === 1">
+      <h2>Informations générales</h2>
+
+      <label>Titre :</label>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="event.title"
+        placeholder="Titre de l'événement"
+      />
+
+      <label>Description :</label>
+      <textarea
+        name="description"
+        [(ngModel)]="event.description"
+        placeholder="Description de l'événement"
+      ></textarea>
+
+      <button type="button" (click)="step = 2">Suivant</button>
+    </div>
+
+    <div *ngIf="step === 2">
+      <h2>Date et catégorie</h2>
+
+      <label>Date :</label>
+      <input type="date" name="date" [(ngModel)]="event.date" />
+
+      <label>Catégorie :</label>
+      <select name="category" [(ngModel)]="event.category">
+        <option value="">Choisir une catégorie</option>
+        <option value="Formation">Formation</option>
+        <option value="Conférence">Conférence</option>
+        <option value="Atelier">Atelier</option>
+        <option value="Culture">Culture</option>
+        <option value="Sport">Sport</option>
+      </select>
+
+      <button type="button" (click)="step = 1">Précédent</button>
+
+      <button type="button" (click)="step = 3">Suivant</button>
+    </div>
+
+    <div *ngIf="step === 3">
+      <h2>Lieu et capacité</h2>
+
+      <label>Lieu :</label>
+      <input type="text" name="venue" [(ngModel)]="event.venue" placeholder="Lieu de l'événement" />
+
+      <label>Capacité :</label>
+      <input type="number" name="capacity" [(ngModel)]="event.capacity" min="1" />
+
+      <button type="button" (click)="step = 2">Précédent</button>
+
+      <button type="button" (click)="createEvent()">
+        Créer l'événement
+      </button>
+    </div>
+  </form>
+</div>
