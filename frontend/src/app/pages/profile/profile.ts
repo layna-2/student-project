@@ -1,7 +1,10 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ProfileService } from '../../services/profile';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-profile',
@@ -21,7 +24,11 @@ export class Profile implements OnInit {
 
   message = '';
 
-  constructor(private profileService: ProfileService) {}
+  constructor(
+    private profileService: ProfileService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.loadProfile();
@@ -45,6 +52,27 @@ export class Profile implements OnInit {
       },
       error: () => {
         this.message = 'Error updating profile.';
+      }
+    });
+  }
+
+  deleteProfile(): void {
+    const confirmed = confirm(
+      'Are you sure you want to delete your account permanently?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.profileService.deleteProfile().subscribe({
+      next: () => {
+        this.authService.logout();
+        this.message = 'Profile deleted successfully!';
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.message = 'Error deleting profile.';
       }
     });
   }
