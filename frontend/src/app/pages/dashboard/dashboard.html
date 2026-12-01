@@ -1,10 +1,31 @@
 
-<h1>Events</h1>
+<h1>My Dashboard</h1>
 
 <p>{{ message }}</p>
 
+<h2>Events I'm Attending</h2>
+
+<div *ngIf="myEvents.length === 0">
+  You are not registered for any events.
+</div>
+
+<div *ngFor="let event of myEvents">
+  <h3>{{ event.title }}</h3>
+  <p>{{ event.description }}</p>
+  <p>Date: {{ event.event_date | date:'medium' }}</p>
+  <p>Location: {{ event.location }}</p>
+
+  <button (click)="leaveEvent(event.id)">
+    Leave Event
+  </button>
+
+  <hr>
+</div>
+
+<h2>All Available Events</h2>
+
 <div *ngFor="let event of events">
-  <h2>{{ event.title }}</h2>
+  <h3>{{ event.title }}</h3>
   <p>{{ event.description }}</p>
   <p>Date: {{ event.event_date | date:'medium' }}</p>
   <p>Location: {{ event.location }}</p>
@@ -15,11 +36,9 @@
     Attend Event
   </button>
 
-  <button
-    *ngIf="isRegistered(event.id)"
-    (click)="leaveEvent(event.id)">
-    Leave Event
-  </button>
+  <p *ngIf="isRegistered(event.id)">
+    You are attending this event.
+  </p>
 
   <hr>
 </div>
