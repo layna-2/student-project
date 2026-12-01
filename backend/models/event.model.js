@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { db } = require("../utils/db");
+
 const Event = db.define("Event", {
   id: {
     type: DataTypes.INTEGER,

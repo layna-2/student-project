@@ -1,4 +1,6 @@
+
 <div class="container">
+
   <h1>Créer un événement</h1>
 
   <div class="steps">
@@ -8,7 +10,10 @@
   </div>
 
   <form>
+
+    <!-- Etape 1 -->
     <div *ngIf="step === 1">
+
       <h2>Informations générales</h2>
 
       <label>Titre :</label>
@@ -17,26 +22,51 @@
         name="title"
         [(ngModel)]="event.title"
         placeholder="Titre de l'événement"
-      />
+        required
+      >
 
       <label>Description :</label>
-      <textarea
-        name="description"
-        [(ngModel)]="event.description"
-        placeholder="Description de l'événement"
-      ></textarea>
 
-      <button type="button" (click)="step = 2">Suivant</button>
+      <div class="editor-toolbar">
+        <button type="button" (click)="formatText('bold')">B</button>
+        <button type="button" (click)="formatText('italic')">I</button>
+        <button type="button" (click)="formatText('underline')">U</button>
+      </div>
+
+      <div
+        class="rich-editor"
+        contenteditable="true"
+        [innerHTML]="event.description"
+        (input)="onDescriptionInput($event)"
+      ></div>
+
+      <button
+        type="button"
+        (click)="nextStep()"
+        [disabled]="!isValidStep1()"
+      >
+        Suivant
+      </button>
+
     </div>
 
+    <!-- Etape 2 -->
     <div *ngIf="step === 2">
+
       <h2>Date et catégorie</h2>
 
       <label>Date :</label>
-      <input type="date" name="date" [(ngModel)]="event.date" />
+      <input
+        type="date"
+        name="date"
+        [(ngModel)]="event.date"
+        [min]="today"
+        required
+      >
 
       <label>Catégorie :</label>
-      <select name="category" [(ngModel)]="event.category">
+
+      <select name="category" [(ngModel)]="event.category" required>
         <option value="">Choisir une catégorie</option>
         <option value="Formation">Formation</option>
         <option value="Conférence">Conférence</option>
@@ -45,25 +75,62 @@
         <option value="Sport">Sport</option>
       </select>
 
-      <button type="button" (click)="step = 1">Précédent</button>
+      <button type="button" (click)="previousStep()">
+        Précédent
+      </button>
 
-      <button type="button" (click)="step = 3">Suivant</button>
+      <button
+        type="button"
+        (click)="nextStep()"
+        [disabled]="!isValidStep2()"
+      >
+        Suivant
+      </button>
+
     </div>
 
+    <!-- Etape 3 -->
     <div *ngIf="step === 3">
+
       <h2>Lieu et capacité</h2>
 
       <label>Lieu :</label>
-      <input type="text" name="venue" [(ngModel)]="event.venue" placeholder="Lieu de l'événement" />
+      <input
+        type="text"
+        name="venue"
+        [(ngModel)]="event.venue"
+        placeholder="Lieu de l'événement"
+        required
+      >
 
       <label>Capacité :</label>
-      <input type="number" name="capacity" [(ngModel)]="event.capacity" min="1" />
+      <input
+        type="number"
+        name="capacity"
+        [(ngModel)]="event.capacity"
+        min="1"
+        step="1"
+        required
+      >
 
-      <button type="button" (click)="step = 2">Précédent</button>
-
-      <button type="button" (click)="createEvent()">
-        Créer l'événement
+      <button type="button" (click)="previousStep()">
+        Précédent
       </button>
+
+      <button
+        type="button"
+        (click)="createEvent()"
+        [disabled]="!isValidStep3() || loading"
+      >
+        {{ loading ? 'Création...' : 'Créer l’événement' }}
+      </button>
+
     </div>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
   </form>
+
 </div>
