@@ -9,12 +9,18 @@ import { Observable } from 'rxjs';
 export class EventService {
 
   private apiUrl = 'http://127.0.0.1:3001/events';
+  private venueUrl = 'http://127.0.0.1:3001/venues';
 
   constructor(private http: HttpClient) {}
 
   // Afficher tous les événements
   getEvents(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
+  }
+
+  // Afficher toutes les salles
+  getVenues(): Observable<any[]> {
+    return this.http.get<any[]>(this.venueUrl);
   }
 
   // Ajouter un événement

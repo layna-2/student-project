@@ -26,6 +26,10 @@ const Event = db.define("Event", {
     type: DataTypes.STRING,
     allowNull: false,
   },
+  venueId: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+  },
   capacity: {
     type: DataTypes.INTEGER,
     allowNull: false,

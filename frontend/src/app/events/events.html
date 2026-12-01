@@ -1,29 +1,220 @@
+
 <div class="container">
+
   <h1>Campus Tech - Événements</h1>
 
-  <!-- Recherche dynamique -->
+  <!-- Recherche -->
   <div class="search">
-    <input type="text" placeholder="Rechercher un événement..." (input)="onSearch($event)" />
+    <input
+      type="text"
+      placeholder="Rechercher un événement..."
+      (input)="onSearch($event)"
+    />
   </div>
 
-  <!-- Liste des événements -->
+  <!-- Filtres et tri -->
+  <div class="filters">
+
+    <label for="date">Filtrer par date :</label>
+    <input
+      type="date"
+      id="date"
+      (change)="onDateChange($event)"
+    />
+
+    <label for="category">Filtrer par catégorie :</label>
+    <select
+      id="category"
+      (change)="onCategoryChange($event)"
+    >
+      <option value="">Toutes les catégories</option>
+      <option value="Formation">Formation</option>
+      <option value="Conférence">Conférence</option>
+      <option value="Atelier">Atelier</option>
+      <option value="Culture">Culture</option>
+      <option value="Sport">Sport</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Technologie">Technologie</option>
+    </select>
+
+    <label for="sort">Trier par :</label>
+    <select id="sort" (change)="onSortChange($event)">
+      <option value="date">Date croissante</option>
+      <option value="date-desc">Date décroissante</option>
+      <option value="title">Titre</option>
+    </select>
+
+  </div>
+
+  <!-- Tableau des événements -->
   <div class="events-list">
-    <div class="event-card" *ngFor="let event of events">
-      <h2>{{ event.title }}</h2>
 
-      <p>Description : {{ event.description }}</p>
+    <p>Nombre d'événements : {{ events.length }}</p>
 
-      <p>Date : {{ event.date }}</p>
+    <table *ngIf="events.length > 0">
 
-      <p>Catégorie : {{ event.category }}</p>
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Catégorie</th>
+          <th>Lieu</th>
+          <th>Capacité</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-      <p>Lieu : {{ event.venue }}</p>
+      <tbody>
 
-      <p>Capacité : {{ event.capacity }}</p>
+        <tr *ngFor="let event of events">
 
-      <button>Voir détails</button>
+          <td>{{ event.title }}</td>
+
+          <td>
+            <div [innerHTML]="event.description"></div>
+          </td>
+
+          <td>{{ event.date }}</td>
+
+          <td>{{ event.category }}</td>
+
+          <td>{{ event.venue }}</td>
+
+          <td>{{ event.capacity }}</td>
+
+          <td>
+
+            <button
+              type="button"
+              (click)="startEdit(event)"
+            >
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              (click)="deleteEvent(event.id)"
+            >
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="events.length === 0">
+      Aucun événement disponible.
+    </p>
+
+  </div>
+
+  <!-- Formulaire de modification -->
+  <div *ngIf="editingEventId !== null" class="edit-form">
+
+    <h2>Modifier un événement</h2>
+
+    <label>Titre :</label>
+    <input
+      type="text"
+      name="editTitle"
+      [(ngModel)]="editEventData.title"
+    />
+
+    <label>Description :</label>
+    <textarea
+      name="editDescription"
+      [(ngModel)]="editEventData.description"
+    ></textarea>
+
+    <label>Date :</label>
+    <input
+      type="date"
+      name="editDate"
+      [(ngModel)]="editEventData.date"
+    />
+
+    <label>Catégorie :</label>
+    <select
+      name="editCategory"
+      [(ngModel)]="editEventData.category"
+    >
+      <option value="Formation">Formation</option>
+      <option value="Conférence">Conférence</option>
+      <option value="Atelier">Atelier</option>
+      <option value="Culture">Culture</option>
+      <option value="Sport">Sport</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Technologie">Technologie</option>
+    </select>
+
+    <label>Choisir une salle :</label>
+
+    <select
+      name="editVenueId"
+      [(ngModel)]="editEventData.venueId"
+    >
+      <option [ngValue]="null">Choisir une salle</option>
+
+      <option
+        *ngFor="let venue of venues"
+        [ngValue]="venue.id"
+      >
+        {{ venue.name }} - {{ venue.capacity }} places
+      </option>
+
+    </select>
+
+    <div *ngIf="selectedEditVenue">
+
+      <p>
+        Salle sélectionnée :
+        <strong>{{ selectedEditVenue.name }}</strong>
+      </p>
+
+      <p>
+        Capacité maximale :
+        <strong>{{ selectedEditVenue.capacity }} personnes</strong>
+      </p>
+
     </div>
 
-    <p *ngIf="events.length === 0">Aucun événement disponible.</p>
+    <label>Capacité de l'événement :</label>
+
+    <input
+      type="number"
+      name="editCapacity"
+      min="1"
+      step="1"
+      [max]="selectedEditVenue?.capacity"
+      [(ngModel)]="editEventData.capacity"
+    />
+
+    <p
+      *ngIf="selectedEditVenue && editEventData.capacity > selectedEditVenue.capacity"
+      class="error-message"
+    >
+      La capacité dépasse le maximum de cette salle !
+    </p>
+
+    <button
+      type="button"
+      (click)="saveEdit()"
+    >
+      Enregistrer les modifications
+    </button>
+
+    <button
+      type="button"
+      (click)="cancelEdit()"
+    >
+      Annuler
+    </button>
+
   </div>
+
 </div>

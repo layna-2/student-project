@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { EventService } from '../services/event';
@@ -11,24 +11,49 @@ import { EventService } from '../services/event';
   templateUrl: './event-form.html',
   styleUrl: './event-form.css',
 })
-export class EventForm {
+export class EventForm implements OnInit {
 
   today = new Date().toISOString().split('T')[0];
 
   step = 1;
   loading = false;
   errorMessage = '';
+  venues: any[] = [];
 
   event = {
     title: '',
     description: '',
     date: '',
     category: '',
-    venue: '',
+    venueId: null as number | null,
     capacity: 0
   };
 
   constructor(private eventService: EventService) {}
+
+  // Charger les salles depuis la base de données
+  ngOnInit(): void {
+    this.eventService.getVenues().subscribe({
+
+      next: (data) => {
+        this.venues = data;
+        console.log('Salles chargées:', this.venues);
+      },
+
+      error: (error) => {
+        console.error('Erreur chargement des salles:', error);
+        this.errorMessage = 'Impossible de charger les salles.';
+      }
+
+    });
+  }
+
+  // Récupérer la salle sélectionnée
+  get selectedVenue(): any {
+    return this.venues.find(
+      venue => venue.id === Number(this.event.venueId)
+    );
+  }
 
   // Modifier la description
   onDescriptionInput(event: Event): void {
@@ -65,10 +90,15 @@ export class EventForm {
            !!this.event.category;
   }
 
+  // Vérifier la salle et sa capacité
   isValidStep3(): boolean {
-    return this.event.venue.trim().length > 0 &&
+
+    const venue = this.selectedVenue;
+
+    return venue !== undefined &&
            Number.isInteger(Number(this.event.capacity)) &&
-           this.event.capacity > 0;
+           this.event.capacity > 0 &&
+           this.event.capacity <= venue.capacity;
   }
 
   // Créer un événement
@@ -77,7 +107,10 @@ export class EventForm {
     if (!this.isValidStep1() ||
         !this.isValidStep2() ||
         !this.isValidStep3()) {
-      this.errorMessage = 'Veuillez remplir correctement tous les champs.';
+
+      this.errorMessage =
+        'Veuillez remplir correctement tous les champs et respecter la capacité de la salle.';
+
       return;
     }
 
@@ -95,7 +128,7 @@ export class EventForm {
           description: '',
           date: '',
           category: '',
-          venue: '',
+          venueId: null,
           capacity: 0
         };
 

@@ -1,72 +1,219 @@
 
+* {
+  box-sizing: border-box;
+}
+
 .container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 40px auto;
-  padding: 20px;
+  padding: 25px;
   font-family: Arial, sans-serif;
+  color: #26344d;
 }
 
 h1 {
   text-align: center;
   color: #243b64;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
+  font-size: 30px;
 }
 
-.actions {
-  text-align: right;
+/* Recherche */
+.search {
   margin-bottom: 20px;
 }
 
-.add-btn {
-  display: inline-block;
-  background: #315b9a;
-  color: white;
-  padding: 12px 18px;
+.search input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd4e0;
   border-radius: 8px;
-  text-decoration: none;
+  font-size: 15px;
 }
 
-.add-btn:hover {
-  background: #1d3e70;
-}
-
+/* Filtres */
 .filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
+  align-items: center;
+}
+
+.filters label {
+  font-weight: bold;
+  color: #354968;
 }
 
 .filters input,
 .filters select {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
+  padding: 11px;
+  border: 1px solid #ccd4e0;
   border-radius: 8px;
-  font-size: 15px;
-  box-sizing: border-box;
-}
-
-.events-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.event-card {
   background: white;
-  border: 1px solid #e0e5ed;
+  font-size: 14px;
+}
+
+/* Tableau */
+.events-list {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+.events-list > p:first-child {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+thead {
+  background: #243b64;
+  color: white;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+th {
+  font-size: 14px;
+}
+
+td {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+tbody tr:hover {
+  background: #f3f6fb;
+}
+
+/* Boutons */
+button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 3px;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+td button:first-child {
+  background: #315b9a;
+  color: white;
+}
+
+td button:last-child {
+  background: #dc4545;
+  color: white;
+}
+
+/* Formulaire de modification */
+.edit-form {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #f7f9fc;
+  border: 1px solid #dce3ed;
   border-radius: 12px;
-  padding: 22px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
 }
 
-.event-card h2 {
-  color: #315b9a;
-  margin-top: 0;
+.edit-form h2 {
+  text-align: center;
+  color: #243b64;
+  margin-bottom: 25px;
 }
 
-.event-card p {
-  color: #555;
-  line-height: 1.6;
+.edit-form label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd4e0;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.edit-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.edit-form p {
+  margin: 10px 0;
+}
+
+/* Informations de salle */
+.edit-form strong {
+  color: #243b64;
+}
+
+/* Erreur capacité */
+.error-message {
+  color: #d62828;
+  font-weight: bold;
+  background: #fff0f0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Boutons du formulaire */
+.edit-form button:first-of-type {
+  background: #315b9a;
+  color: white;
+  margin-top: 20px;
+}
+
+.edit-form button:last-of-type {
+  background: #777;
+  color: white;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    margin: 15px auto;
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  th,
+  td {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .edit-form {
+    padding: 15px;
+  }
 }

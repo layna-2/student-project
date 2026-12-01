@@ -73,6 +73,8 @@
         <option value="Atelier">Atelier</option>
         <option value="Culture">Culture</option>
         <option value="Sport">Sport</option>
+        <option value="Informatique">Informatique</option>
+        <option value="Technologie">Technologie</option>
       </select>
 
       <button type="button" (click)="previousStep()">
@@ -94,24 +96,54 @@
 
       <h2>Lieu et capacité</h2>
 
-      <label>Lieu :</label>
-      <input
-        type="text"
-        name="venue"
-        [(ngModel)]="event.venue"
-        placeholder="Lieu de l'événement"
+      <label>Choisir une salle :</label>
+
+      <select
+        name="venueId"
+        [(ngModel)]="event.venueId"
         required
       >
+        <option [ngValue]="null">Choisir une salle</option>
 
-      <label>Capacité :</label>
+        <option
+          *ngFor="let venue of venues"
+          [ngValue]="venue.id"
+        >
+          {{ venue.name }} - {{ venue.capacity }} places
+        </option>
+
+      </select>
+
+      <div *ngIf="selectedVenue">
+        <p>
+          Salle sélectionnée :
+          <strong>{{ selectedVenue.name }}</strong>
+        </p>
+
+        <p>
+          Capacité maximale :
+          <strong>{{ selectedVenue.capacity }} personnes</strong>
+        </p>
+      </div>
+
+      <label>Nombre de participants :</label>
+
       <input
         type="number"
         name="capacity"
         [(ngModel)]="event.capacity"
         min="1"
+        [max]="selectedVenue?.capacity"
         step="1"
         required
       >
+
+      <p
+        *ngIf="selectedVenue && event.capacity > selectedVenue.capacity"
+        class="error-message"
+      >
+        La capacité dépasse le maximum de cette salle !
+      </p>
 
       <button type="button" (click)="previousStep()">
         Précédent

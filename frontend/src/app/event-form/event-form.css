@@ -1,25 +1,33 @@
 
+* {
+  box-sizing: border-box;
+}
+
 .container {
   max-width: 750px;
   margin: 40px auto;
   padding: 30px;
   background: #ffffff;
   border-radius: 14px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
   font-family: Arial, sans-serif;
+  color: #26344d;
 }
 
 h1 {
   text-align: center;
   color: #243b64;
   margin-bottom: 30px;
+  font-size: 28px;
 }
 
 h2 {
   color: #315b9a;
   margin-bottom: 20px;
+  font-size: 21px;
 }
 
+/* Étapes */
 .steps {
   display: flex;
   justify-content: space-between;
@@ -31,53 +39,65 @@ h2 {
 .steps span {
   flex: 1;
   text-align: center;
-  padding: 12px 8px;
-  background: #eeeeee;
+  padding: 13px 8px;
+  background: #edf0f5;
   color: #666;
   border-radius: 8px;
   font-size: 14px;
+  transition: 0.2s;
 }
 
 .steps span.active {
   background: #315b9a;
   color: white;
   font-weight: bold;
+  box-shadow: 0 3px 8px rgba(49, 91, 154, 0.2);
 }
 
+/* Labels */
 form label {
   display: block;
-  margin: 15px 0 7px;
+  margin: 17px 0 8px;
   color: #243b64;
   font-weight: bold;
+  font-size: 14px;
 }
 
+/* Champs */
 form input,
-form select {
+form select,
+form textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #ccd4e0;
   border-radius: 8px;
   font-size: 15px;
-  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background: white;
+  transition: border-color 0.2s;
 }
 
 form input:focus,
-form select:focus {
+form select:focus,
+form textarea:focus {
   outline: none;
   border-color: #315b9a;
+  box-shadow: 0 0 0 3px rgba(49, 91, 154, 0.1);
 }
 
+/* Éditeur de texte */
 .editor-toolbar {
   display: flex;
   gap: 8px;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
 .editor-toolbar button {
   padding: 8px 15px;
-  border: 1px solid #ccc;
-  background: #f2f2f2;
-  border-radius: 5px;
+  border: 1px solid #ccd4e0;
+  background: #edf1f7;
+  border-radius: 6px;
   cursor: pointer;
   color: #243b64;
   font-weight: bold;
@@ -90,17 +110,30 @@ form select:focus {
 .rich-editor {
   min-height: 130px;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #ccd4e0;
   border-radius: 8px;
   margin-bottom: 20px;
   background: white;
   outline: none;
+  line-height: 1.6;
 }
 
 .rich-editor:focus {
   border-color: #315b9a;
+  box-shadow: 0 0 0 3px rgba(49, 91, 154, 0.1);
 }
 
+/* Informations sur la salle */
+form p {
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+form strong {
+  color: #243b64;
+}
+
+/* Boutons */
 form > div > button {
   padding: 11px 20px;
   margin: 20px 8px 0 0;
@@ -110,6 +143,7 @@ form > div > button {
   color: white;
   cursor: pointer;
   font-size: 14px;
+  transition: 0.2s;
 }
 
 form > div > button:hover:not(:disabled) {
@@ -121,19 +155,37 @@ form button:disabled {
   cursor: not-allowed;
 }
 
+/* Erreurs */
 .error-message {
   color: #c62828;
+  background: #fff0f0;
+  padding: 11px;
+  border-radius: 7px;
   margin-top: 15px;
   font-weight: bold;
 }
 
+/* Responsive */
 @media (max-width: 600px) {
   .container {
     margin: 15px;
     padding: 18px;
   }
 
+  h1 {
+    font-size: 23px;
+  }
+
   .steps {
     flex-direction: column;
+  }
+
+  .steps span {
+    width: 100%;
+  }
+
+  form > div > button {
+    width: 100%;
+    margin: 8px 0;
   }
 }
