@@ -1,0 +1,21 @@
+<h1>My Profile</h1>
+
+<p>{{ message }}</p>
+
+<form (ngSubmit)="updateProfile()">
+
+  <label>First Name</label>
+  <input type="text" [(ngModel)]="profile.firstname" name="firstname">
+
+  <label>Last Name</label>
+  <input type="text" [(ngModel)]="profile.lastname" name="lastname">
+
+  <label>Email</label>
+  <input type="email" [(ngModel)]="profile.email" name="email">
+
+  <label>Bio</label>
+  <textarea [(ngModel)]="profile.bio" name="bio"></textarea>
+
+  <button type="submit">Update Profile</button>
+
+</form>

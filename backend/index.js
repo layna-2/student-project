@@ -8,6 +8,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const clubRoutes = require('./routes/clubRoutes');
+const eventRoutes = require('./routes/eventRoutes');
+
+app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/clubs', clubRoutes);
+app.use('/api/events', eventRoutes);
+
 app.get('/', (req, res) => {
     res.send('Student Project Backend is running!');
 });

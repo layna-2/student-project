@@ -1,0 +1,25 @@
+
+<h1>Events</h1>
+
+<p>{{ message }}</p>
+
+<div *ngFor="let event of events">
+  <h2>{{ event.title }}</h2>
+  <p>{{ event.description }}</p>
+  <p>Date: {{ event.event_date | date:'medium' }}</p>
+  <p>Location: {{ event.location }}</p>
+
+  <button
+    *ngIf="!isRegistered(event.id)"
+    (click)="attendEvent(event.id)">
+    Attend Event
+  </button>
+
+  <button
+    *ngIf="isRegistered(event.id)"
+    (click)="leaveEvent(event.id)">
+    Leave Event
+  </button>
+
+  <hr>
+</div>

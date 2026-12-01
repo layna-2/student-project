@@ -1,0 +1,22 @@
+<h1>Our Clubs</h1>
+
+<p>{{ message }}</p>
+
+<div *ngFor="let club of clubs">
+  <h2>{{ club.name }}</h2>
+  <p>{{ club.description }}</p>
+
+  <button
+    *ngIf="!isMember(club.id)"
+    (click)="joinClub(club.id)">
+    Join Club
+  </button>
+
+  <button
+    *ngIf="isMember(club.id)"
+    (click)="leaveClub(club.id)">
+    Leave Club
+  </button>
+
+  <hr>
+</div>
