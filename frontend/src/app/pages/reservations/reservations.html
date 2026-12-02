@@ -1,0 +1,79 @@
+
+<div class="reservations-page">
+
+  <h1>Tickets & Reservations</h1>
+  <p>Manage your reservations and digital tickets.</p>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+
+  <section class="section">
+    <h2>Available Events</h2>
+
+    <div *ngIf="events.length === 0">
+      No events available.
+    </div>
+
+    <div class="event-list">
+      <div class="event-card" *ngFor="let event of events">
+        <h3>{{ event.title }}</h3>
+        <p>{{ event.description }}</p>
+        <p>Date: {{ event.event_date | date:'medium' }}</p>
+        <p>Location: {{ event.location }}</p>
+
+        <button (click)="selectedEventId = event.id">
+          Select event
+        </button>
+
+        <span *ngIf="selectedEventId === event.id">
+          Selected
+        </span>
+      </div>
+    </div>
+
+    <button
+      class="reserve-button"
+      (click)="createReservation()"
+      [disabled]="!selectedEventId">
+      Confirm reservation
+    </button>
+  </section>
+
+  <section class="section">
+    <h2>My Reservations</h2>
+
+    <div *ngIf="reservations.length === 0">
+      No reservations yet.
+    </div>
+
+    <div class="reservation-card" *ngFor="let reservation of reservations">
+      <p>Reservation ID: {{ reservation.id }}</p>
+      <p>Event ID: {{ reservation.eventId }}</p>
+      <p>Status: {{ reservation.status }}</p>
+
+      <button
+        *ngIf="reservation.status === 'confirmed'"
+        class="cancel-button"
+        (click)="cancelReservation(reservation.id)">
+        Cancel reservation
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>My Digital Tickets</h2>
+
+    <div *ngIf="tickets.length === 0">
+      No tickets available.
+    </div>
+
+    <div class="ticket-card" *ngFor="let ticket of tickets">
+      <h3>Digital Pass</h3>
+      <p>Ticket code: {{ ticket.ticketCode }}</p>
+      <p>Event: {{ ticket.eventTitle }}</p>
+      <p>Date: {{ ticket.event_date | date:'medium' }}</p>
+      <p>Location: {{ ticket.location }}</p>
+      <p>Status: {{ ticket.status }}</p>
+    </div>
+  </section>
+
+</div>

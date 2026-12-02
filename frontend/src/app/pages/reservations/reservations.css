@@ -1,0 +1,81 @@
+
+.reservations-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #263238;
+}
+
+.reservations-page h1 {
+  color: #173b57;
+  margin-bottom: 10px;
+}
+
+.section {
+  background: #ffffff;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.section h2 {
+  color: #173b57;
+  margin-bottom: 20px;
+}
+
+.event-card,
+.reservation-card,
+.ticket-card {
+  border: 1px solid #e0e6eb;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 15px;
+  background: #f9fbfc;
+}
+
+.event-card h3,
+.ticket-card h3 {
+  color: #245b7a;
+  margin-bottom: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: #245b7a;
+  color: white;
+  margin: 8px 5px 8px 0;
+}
+
+button:hover {
+  background: #173b57;
+}
+
+button:disabled {
+  background: #aab5bd;
+  cursor: not-allowed;
+}
+
+.reserve-button {
+  background: #16865b;
+}
+
+.cancel-button {
+  background: #c0392b;
+}
+
+.message {
+  padding: 12px;
+  background: #e8f5ee;
+  color: #17613f;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.ticket-card {
+  border-left: 5px solid #16865b;
+}
