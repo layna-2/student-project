@@ -23,6 +23,8 @@ export class Login {
   ) {}
 
   login(): void {
+
+    console.log('LOGIN BUTTON CLICKED');
     this.authService.login({
       email: this.email,
       password: this.password
